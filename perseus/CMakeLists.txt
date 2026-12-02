@@ -20,6 +20,7 @@ libhal_build_demos(
   DEMOS
     application
     can_messaging_demo
+    current_sensor_demo
     switches_demo
 
 
@@ -31,6 +32,7 @@ libhal_build_demos(
 SOURCES
     ../drivers/src/h_bridge.cpp
     ../drivers/src/serial_commands.cpp
+    ../drivers/src/current_sensor.cpp
     src/bldc_servo.cpp
     src/can_messaging.cpp
     src/switches.cpp

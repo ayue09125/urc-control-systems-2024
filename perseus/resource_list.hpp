@@ -16,6 +16,7 @@
 #include <libhal-arm-mcu/system_control.hpp>
 #include <libhal-util/can.hpp>
 #include <libhal-util/steady_clock.hpp>
+#include <libhal/adc.hpp>
 #include <libhal/can.hpp>
 #include <libhal/functional.hpp>
 #include <libhal/input_pin.hpp>
@@ -89,6 +90,8 @@ hal::v5::strong_ptr<hal::input_pin> switch_g5();
 hal::v5::strong_ptr<hal::input_pin> switch_g6();
 hal::v5::strong_ptr<hal::input_pin> switch_g7();
 hal::v5::strong_ptr<switches_bldc> switches();
+// ADC instantiation
+hal::v5::strong_ptr<hal::adc> adc_gate_a();
 // can instantiation
 hal::v5::strong_ptr<hal::can_transceiver> can_transceiver();
 hal::v5::strong_ptr<hal::can_bus_manager> can_bus_manager();

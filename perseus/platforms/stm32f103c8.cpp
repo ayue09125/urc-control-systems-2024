@@ -15,6 +15,7 @@
 
 #include <libhal-arm-mcu/dwt_counter.hpp>
 #include <libhal-arm-mcu/startup.hpp>
+#include <libhal-arm-mcu/stm32f1/adc.hpp>
 #include <libhal-arm-mcu/stm32f1/can2.hpp>
 #include <libhal-arm-mcu/stm32f1/clock.hpp>
 #include <libhal-arm-mcu/stm32f1/constants.hpp>
@@ -25,6 +26,7 @@
 #include <libhal-arm-mcu/system_control.hpp>
 #include <libhal-exceptions/control.hpp>
 
+#include <libhal-util/atomic_spin_lock.hpp>
 #include <libhal-util/can.hpp>
 #include <libhal-util/serial.hpp>
 #include <libhal/can.hpp>
@@ -403,6 +405,18 @@ hal::v5::strong_ptr<hal::can_mask_filter> can_mask_filter()
     can_mask_filter_ptr = f.at(0);
   }
   return can_mask_filter_ptr;
+}
+
+static hal::v5::optional_ptr<hal::adc> adc_gate_a_ptr;
+hal::v5::strong_ptr<hal::adc> adc_gate_a()
+{
+  if (not adc_gate_a_ptr) {
+    static hal::atomic_spin_lock adc_lock;
+    static hal::stm32f1::adc<st_peripheral::adc1> adc(adc_lock);
+    adc_gate_a_ptr =
+      hal::acquire_adc(driver_allocator(), adc, hal::stm32f1::adc_pins::pa5);
+  }
+  return adc_gate_a_ptr;
 }
 
 static hal::v5::optional_ptr<sjsu::perseus::switches_bldc> switches_ptr;
